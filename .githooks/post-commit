@@ -1,0 +1,7 @@
+#!/bin/sh
+
+branch="$(git branch --show-current 2>/dev/null)"
+
+if [ -n "$branch" ]; then
+  git push origin "$branch"
+fi

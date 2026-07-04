@@ -1,0 +1,40 @@
+# AI 智能体系统综合
+
+## 摘要
+
+从本次导入的 AI 资料来看，现代智能体系统的工程重心已经从“写一个好提示”转向“设计一个可持续运行的系统”。这个系统需要上下文工程、工具设计、缓存与检索、验证回路、记忆机制以及可恢复的执行环境共同配合。
+
+## 关键要点
+
+- `上下文工程` 是主线：智能体是否稳定，很大程度取决于它看到什么、何时看到、看到多少。
+- `提示缓存` 解决的是性能与成本问题，不直接解决知识选择问题。
+- `编码助手` 的价值依赖代码库级上下文，因此检索与排序是关键能力，不是附属功能。
+- `长任务智能体` 需要显式状态留存机制，例如进度文件、特性列表、提交记录与压缩策略。
+- `代理式编码` 的演进方向是让工程环境本身对智能体可读、可验证、可导航。
+- 多家来源在不同角度上达成了类似结论：边界清晰、反馈闭环、上下文紧凑，比单纯扩展模型上下文窗口更重要。
+
+## 关联页面
+
+- [AI 智能体工程总览](../overviews/ai-agent-engineering-map.md)
+- [AI 智能体](../concepts/ai-agents.md)
+- [上下文工程](../concepts/context-engineering.md)
+- [提示缓存](../concepts/prompt-caching.md)
+- [AI 编码助手](../concepts/ai-coding-assistants.md)
+- [LLM Wiki 方法](../concepts/llm-wiki.md)
+
+## 来源
+
+- [Effective context engineering for AI agents](../sources/ai-effective-context-engineering.md)
+- [Effective harnesses for long-running agents](../sources/ai-effective-harnesses-for-long-running-agents.md)
+- [工程技术：在智能体优先的世界中利用 Codex](../sources/ai-codex-agent-first-engineering.md)
+- [Lessons from building AI coding assistants](../sources/ai-context-retrieval-and-evaluation.md)
+- [Toward infinite context for code](../sources/ai-toward-infinite-context-for-code.md)
+- [Prompt caching | OpenAI API](../sources/ai-openai-prompt-caching.md)
+
+## 更新时间
+
+- 2026-07-04
+
+## 备注
+
+- 该综合页偏工程判断与结构梳理，不替代具体机制页。
