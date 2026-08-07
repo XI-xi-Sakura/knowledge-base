@@ -49,7 +49,7 @@ public ChatClientRequestSpec tools(Object... toolObjects) {
     this.toolCallbacks.addAll(Arrays.asList(ToolCallbacks.from(toolObjects)));
     return this;
 }
-Plain Text
+
 ```
 
 可以看到，这里关键的就是 `this.toolCallbacks.addAll(Arrays.asList(ToolCallbacks.from(toolObjects)));` 这行代码。

@@ -37,7 +37,7 @@ Spring AI中的记忆存储是基于ChatMemoryRepository这个接口扩展的，
 
 ```
 spring-ai-starter-model-chat-memory-repository-jdbc
-Plain Text
+
 ```
 
 我们可以直接用它来实现。首先我们在代码中增加依赖：
@@ -48,7 +48,7 @@ Plain Text
     <artifactId>spring-ai-starter-model-chat-memory-repository-jdbc</artifactId>
     <version>1.1.0</version>
 </dependency>
-Plain Text
+
 ```
 
 增加依赖后会自动引入这两个jar包：
@@ -56,7 +56,7 @@ Plain Text
 ```
 spring-ai-autoconfigure-model-chat-memory-repository-jdbc
 spring-ai-model-chat-memory-repository-jdbc
-Plain Text
+
 ```
 
 一个是jdbc操作的工具包，一个是对他做自动化配置的。
@@ -72,7 +72,7 @@ spring:
           jdbc:
             platform: mysql
             initialize-schema: always
-Plain Text
+
 ```
 
 platform用于指定具体哪个数据库，他支持很多数据库，在platform和schema二选一进行配置就行了，就是指定用哪个表结构。
@@ -85,7 +85,7 @@ platform用于指定具体哪个数据库，他支持很多数据库，在platfo
 java.sql.SQLSyntaxErrorException: Table 'spring_ai_db2.spring_ai_chat_memory' doesn't exist
     at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:121) ~[mysql-connector-j-8.0.33.jar:8.0.33]
     at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:122) ~[mysql-connector-j-8.0.33.jar:8.0.33]
-Plain Text
+
 ```
 
 可以自己建个表，先创建一个数据库，然后建表一张，建表语句如下：
@@ -101,7 +101,7 @@ CREATE TABLE \`spring_ai_chat_memory\` (
   KEY \`SPRING_AI_CHAT_MEMORY_CONVERSATION_ID_TIMESTAMP_IDX\` (\`conversation_id\`,\`timestamp\`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci
 ;
-Plain Text
+
 ```
 
 有了这些之后，还需要一个单独的配置，就是他这个东西要和数据库交互还需要一个datasource，我们需要有个数据库连接的能力，所以需要导入包：
@@ -112,7 +112,7 @@ Plain Text
     <artifactId>mysql-connector-java</artifactId>
     <version>8.0.33</version>
 </dependency>
-Plain Text
+
 ```
 
 增加数据库相关配置：
@@ -124,7 +124,7 @@ spring:
       username: xxx
       password: xxx
       driver-class-name: com.mysql.cj.jdbc.Driver
-Plain Text
+
 ```
 
 接着就需要定义一个使用JDBC做记忆的ChatMemory：
@@ -138,7 +138,7 @@ public class JdbcChatMemoryConfiguration {
     }
 }
 ﻿
-Plain Text
+
 ```
 
 然后在chatClient中使用这个memory：
@@ -182,7 +182,7 @@ public class JdbcChatMemoryController implements InitializingBean {
 }
 ﻿
 ﻿
-Plain Text
+
 ```
 
 接着可以做两次对话：

@@ -41,7 +41,7 @@ public class PromptEngineerController implements InitializingBean {
 ﻿
 }
 ﻿
-Plain Text
+
 ```
 
 访问下这个controller，说一句"我饿了"：
@@ -71,7 +71,7 @@ public Flux<String> chat2(@RequestParam(value = "message") String message, HttpS
                 ，如果用户给的不是个数字，请回复:无法回答，请输入数字
             """).system("你是个ai").user(message).stream().content();
 }
-Plain Text
+
 ```
 
 ```
@@ -93,7 +93,7 @@ Plain Text
     }
 ﻿
 ﻿
-Plain Text
+
 ```
 
 ### 指定输出格式
@@ -105,7 +105,7 @@ public Flux<String> chat3(@RequestParam(value = "message") String message, HttpS
 ﻿
     return chatClient.prompt("请生成包括书名、作者和类别的三本虚构的、非真实存在的中文书籍清单，并以 JSON 格式提供，其中包含以下键:book_id、title、author、genre。").system("你是一个富有创意的作家").user(message).stream().content();
 }
-Plain Text
+
 ```
 
 这部分我们会在结构化输出章节介绍一些更加优雅的方案，这里暂时只介绍通过提示词来约定输出格式。
@@ -127,7 +127,7 @@ public Flux<String> chat4(@RequestParam(value = "message") String message, HttpS
                     请用换行符分隔您的答案。
             """).system("你是个ai").user(message).stream().content();
 }
-Plain Text
+
 ```
 
 ### 思维链

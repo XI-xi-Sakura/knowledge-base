@@ -33,7 +33,7 @@ public interface Advisor extends Ordered {
     String getName();
 }
 ﻿
-Plain Text
+
 ```
 
 他还有几个子接口。主要就是CallAdvisor、StreamAdvisor以及BaseAdvisor。
@@ -50,7 +50,7 @@ public interface CallAdvisor extends Advisor {
 public interface StreamAdvisor extends Advisor {
     Flux<ChatClientResponse> adviseStream(ChatClientRequest chatClientRequest, StreamAdvisorChain streamAdvisorChain);
 }
-Plain Text
+
 ```
 
 其实Advisor的执行过程，就和AOP是一样的，他会把所有注册到一个chatClient上的Advisor都找出来，然后按顺序执行。
@@ -81,7 +81,7 @@ ChatModelCallAdvisor的adviseCall的实现很简单，就是直接调用chatMode
 public int getOrder() {
     return Ordered.LOWEST_PRECEDENCE;
 }
-Plain Text
+
 ```
 
 ### SimpleLoggerAdvisor

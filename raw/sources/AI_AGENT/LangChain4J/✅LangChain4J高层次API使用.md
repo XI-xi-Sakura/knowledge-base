@@ -18,7 +18,7 @@ LangChain4J为了方便开发者使用，提供了高层次API，但是想要使
     <artifactId>langchain4j-spring-boot-starter</artifactId>
     <version>1.8.0-beta15</version>
 </dependency>
-Plain Text
+
 ```
 
 只有加了这个以来，我们才能用到他提供的@AIService这个注解。
@@ -38,7 +38,7 @@ public interface LangChainAiService {
     String chat(String userMessage);
 ﻿
 }
-Plain Text
+
 ```
 
 这个@AiService会把我们定义的LangChainAiService暴露成一个Spring的Bean。我们在需要和LLM对话的地方调用这个chat方法即可：
@@ -52,7 +52,7 @@ public String chat(HttpServletResponse response) {
     response.setCharacterEncoding("UTF-8");
     return aiService.chat("日本都有哪些美食？");
 }
-Plain Text
+
 ```
 
 就这么简单！！！！
@@ -77,7 +77,7 @@ public interface LangChainAiService {
 ﻿
     Flux<String> chatStream(String userMessage);
 }
-Plain Text
+
 ```
 
 但是，这么执行会报错：
@@ -93,7 +93,7 @@ dev.langchain4j.service.IllegalConfigurationException: Please import langchain4j
     at dev.langchain4j.service.DefaultAiServices$1.invoke(DefaultAiServices.java:236) ~[langchain4j-1.8.0.jar:na]
     at jdk.proxy2/jdk.proxy2.$Proxy70.chatStream(Unknown Source) ~[na:na]
 ﻿
-Plain Text
+
 ```
 
 还需要增加对langchain4j-reactor的依赖才能实现流失输出。所以增加依赖：
@@ -104,7 +104,7 @@ Plain Text
     <artifactId>langchain4j-reactor</artifactId>
     <version>1.8.0-beta15</version>
 </dependency>
-Plain Text
+
 ```
 
 这样，当我们调用chatStream这个方法的时候，就能进行流式输出。
@@ -123,7 +123,7 @@ public interface LangChainAiService {
     @UserMessage("针对用户的内容：{{topic}}，先复述一遍他的问题，然后再回答")
     Flux<String> chatStream(String topic);
 }
-Plain Text
+
 ```
 
 当然，提示词模板我们之前还介绍用配置文件的方式，langchain4j也支持：
@@ -131,7 +131,7 @@ Plain Text
 ```
 @UserMessage(fromResource = "your-prompt-template.txt")
 String chat(String topic);
-Plain Text
+
 ```
 
 ### 结构化输出
@@ -140,7 +140,7 @@ Plain Text
 @UserMessage("请帮我推荐1本java相关的书")
 @SystemMessage("你是一个专业的图书推荐人员")
 Book getBooks();
-Plain Text
+
 ```
 
 ```
@@ -150,7 +150,7 @@ public String structure1(HttpServletResponse response) {
     Book books = aiService.getBooks();
     return books.toString();
 }
-Plain Text
+
 ```
 
 Book\[title=Effective Java, author=Joshua Bloch, description=A must-read for Java developers, offering best practices and expert advice on how to design robust, efficient, and maintainable code., price=54.99\]
@@ -183,7 +183,7 @@ public interface LangChainMemoryAiService {
 ﻿
     String chatMemory(@MemoryId String memoryId, @UserMessage String userMessage);
 }
-Plain Text
+
 ```
 
 这里面用到了一个 `@MemoryId` 注解，用来标注一个memoryId，我们就是根据这个memoryId的不同来隔离不同的对话记忆的。接着，在我们的controller里面，需要初始化一下LangChainMemoryAiService，注意，这里不能直接autowire，如果想把LangChainMemoryAiService像之前我们定义的AIService一样直接注入的话会报错： `In order to use @MemoryId, please configure the ChatMemoryProvider on the 'org.example.cpuai.service.LangChainAiService'.` 。报错提醒的很清楚，就是如果使用了 ` @MemoryId` ，就需要提供一个 `ChatMemoryProvider` ，那么如何提供这个 `ChatMemoryProvider` 呢？
@@ -196,7 +196,7 @@ langChainMemoryAiService = AiServices.builder(LangChainMemoryAiService.class)
                 .streamingChatModel(streamingChatModel)
                 .chatMemoryProvider(memoryId -> MessageWindowChatMemory.withMaxMessages(10))
                 .build();
-Plain Text
+
 ```
 
 这里我们就用AiServices来构造了一个LangChainMemoryAiService，并且给他配置了一个MessageWindowChatMemory。
@@ -216,7 +216,7 @@ public String memoryChat(HttpServletResponse response, String msg) {
             .build();
     return langChainMemoryAiService.chatMemory("memoryId", msg);
 }
-Plain Text
+
 ```
 
 原因是因为，以上代码，每次memoryChat被访问的时候，都是新建了一个LangChainMemoryAiService，而这里面的chatMemoryProvider也是新的，他们之前就不可能保存之前的记忆了。
@@ -245,7 +245,7 @@ public class LangChainController implements InitializingBean {
               .build();
   }
 }
-Plain Text
+
 ```
 
 这样就可以了，第一次我和他对话"我叫Hollis"，并且指定memoryId为1234
@@ -267,7 +267,7 @@ HTTP request:
   } ],
   "stream" : false
 }
-Plain Text
+
 ```
 
 ```
@@ -276,7 +276,7 @@ HTTP response:
 - headers: [vary: Origin,Access-Control-Request-Method,Access-Control-Request-Headers, Accept-Encoding], [x-request-id: f9bd2e05-7de1-40b2-8143-9681bfed3bc6], [x-dashscope-call-gateway: true], [content-type: application/json], [content-length: 639], [req-cost-time: 2399], [req-arrive-time: 1762409853391], [resp-start-time: 1762409855791], [x-envoy-upstream-service-time: 2399], [set-cookie: acw_tc=f9bd2e05-7de1-40b2-8143-9681bfed3bc6cc5102414763b6920e134353257978b0;path=/;HttpOnly;Max-Age=1800], [date: Thu, 06 Nov 2025 06:17:35 GMT], [server: istio-envoy]
 - body: {"choices":[{"message":{"content":"你好，Hollis！很高兴认识你～ 😊 你的名字很有英伦风格呢！有什么我可以帮你解答的吗？无论是生活琐事、兴趣爱好，还是学习工作上的问题，都可以随时告诉我哦～ （比如：名字的由来？需要起英文名建议？或者想聊聊其他话题？）","role":"assistant"},"finish_reason":"stop","index":0,"logprobs":null}],"object":"chat.completion","usage":{"prompt_tokens":6,"completion_tokens":64,"total_tokens":70},"created":1762409856,"system_fingerprint":null,"model":"deepseek-v3","id":"chatcmpl-f9bd2e05-7de1-40b2-8143-9681bfed3bc6"}
 ﻿
-Plain Text
+
 ```
 
 第2次我问他"我叫什么"，并且同样指定memoryId为1234
@@ -304,7 +304,7 @@ HTTP request:
   } ],
   "stream" : false
 }
-Plain Text
+
 ```
 
 得到的响应为：
@@ -314,7 +314,7 @@ HTTP response:
 - status code: 200
 - headers: [vary: Origin,Access-Control-Request-Method,Access-Control-Request-Headers, Accept-Encoding], [x-request-id: ccb4ece5-a821-49d5-aed4-2b11d748e66c], [x-dashscope-call-gateway: true], [content-type: application/json], [content-length: 725], [req-cost-time: 3844], [req-arrive-time: 1762409868494], [resp-start-time: 1762409872339], [x-envoy-upstream-service-time: 3843], [set-cookie: acw_tc=ccb4ece5-a821-49d5-aed4-2b11d748e66c38aa04a2af51da65fda0f37c8434ec2f;path=/;HttpOnly;Max-Age=1800], [date: Thu, 06 Nov 2025 06:17:52 GMT], [server: istio-envoy]
 - body: {"choices":[{"message":{"content":"哈哈，你刚刚告诉我你叫 **Hollis** 呀～ 😉  \n（难道是考验我的记忆力？放心，虽然AI没有真正的“记忆”，但在当前对话中，我会牢牢记住你的名字的！✨）  \n\n需要我帮你做点什么吗，Hollis？比如：  \n- 分析这个名字的含义或起源？  \n- 设计一个酷炫的签名？  \n- 或者…悄悄提醒你下次别忘？ 😄","role":"assistant"},"finish_reason":"stop","index":0,"logprobs":null}],"object":"chat.completion","usage":{"prompt_tokens":75,"completion_tokens":92,"total_tokens":167},"created":1762409872,"system_fingerprint":null,"model":"deepseek-v3","id":"chatcmpl-ccb4ece5-a821-49d5-aed4-2b11d748e66c"}
-Plain Text
+
 ```
 
 如果我换一个memoryId：
@@ -337,7 +337,7 @@ HTTP request:
   "stream" : false
 }
 ﻿
-Plain Text
+
 ```
 
 得到的响应：
@@ -347,7 +347,7 @@ HTTP response:
 - status code: 200
 - headers: [vary: Origin,Access-Control-Request-Method,Access-Control-Request-Headers, Accept-Encoding], [x-request-id: e8e7cfcd-d72b-49e6-9bba-9d16ba48dfc1], [x-dashscope-call-gateway: true], [content-type: application/json], [content-length: 657], [req-cost-time: 2746], [req-arrive-time: 1762409890637], [resp-start-time: 1762409893383], [x-envoy-upstream-service-time: 2744], [set-cookie: acw_tc=e8e7cfcd-d72b-49e6-9bba-9d16ba48dfc145930277f0a09705bb02deda343411f8;path=/;HttpOnly;Max-Age=1800], [date: Thu, 06 Nov 2025 06:18:13 GMT], [server: istio-envoy]
 - body: {"choices":[{"message":{"content":"你还没有告诉我你的名字呢！😊 你可以告诉我你的名字，我会记住并和你打招呼哦！或者，你可以给自己取个有趣的昵称，比如“小星星”或“冒险家”——由你决定！  \n\n等你告诉我后，我会说：“你好，[你的名字]！今天有什么想聊聊的吗？”✨","role":"assistant"},"finish_reason":"stop","index":0,"logprobs":null}],"object":"chat.completion","usage":{"prompt_tokens":5,"completion_tokens":68,"total_tokens":73},"created":1762409893,"system_fingerprint":null,"model":"deepseek-v3","id":"chatcmpl-e8e7cfcd-d72b-49e6-9bba-9d16ba48dfc1"}
-Plain Text
+
 ```
 
 通过以上的对话日志我们可以发现，记忆其实是内存维护的，只不过在memoryId相同的情况下，后续的对话中，langchain4j会把之前的对话内容（提问+响应）也加到上下文中一起提交给LLM。
@@ -370,7 +370,7 @@ public String toolCalling(HttpServletResponse response, String msg) {
 ﻿
     return langChainAiService1.chat("2025年11月11日，杭州的气温怎样？");
 }
-Plain Text
+
 ```
 
 我们还是用了AiServices构造了一个LangChainAiService，并且指定工具列表。然后调用chat进行对话。
@@ -475,7 +475,7 @@ HTTP response:
 - status code: 200
 - headers: [vary: Origin,Access-Control-Request-Method,Access-Control-Request-Headers, Accept-Encoding], [x-request-id: a5d6b35f-c4f9-4db7-9253-166d12561f5a], [x-dashscope-call-gateway: true], [content-type: application/json], [content-length: 387], [req-cost-time: 917], [req-arrive-time: 1762411368001], [resp-start-time: 1762411368918], [x-envoy-upstream-service-time: 915], [set-cookie: acw_tc=a5d6b35f-c4f9-4db7-9253-166d12561f5a197bacf997947f8ac99ffd658c735f7c;path=/;HttpOnly;Max-Age=1800], [date: Thu, 06 Nov 2025 06:42:48 GMT], [server: istio-envoy]
 - body: {"choices":[{"message":{"content":"2025年11月11日，杭州的气温预计为23摄氏度。","role":"assistant"},"finish_reason":"stop","index":0,"logprobs":null}],"object":"chat.completion","usage":{"prompt_tokens":228,"completion_tokens":16,"total_tokens":244},"created":1762411369,"system_fingerprint":null,"model":"deepseek-v3","id":"chatcmpl-a5d6b35f-c4f9-4db7-9253-166d12561f5a"}
-Plain Text
+
 ```
 
 可以发现这里面共有2次对话：
@@ -515,7 +515,7 @@ Assistant assistant = AiServices.builder(Assistant.class)
     .toolProvider(toolProvider)
     .build();
 ﻿
-Plain Text
+
 ```
 
 AiServices支持配置一个toolProvider，这个toolProvider可以定义条件，按照指定条件组装不同的工具。以上就是仅在用户消息包含"booking"一词时添加 `get_booking_details` 工具。

@@ -79,7 +79,7 @@ tags:
 仅处理质量问题： 仅对明确的“商品质量”问题执行此流程。对于“不喜欢”、“尺寸不合适（非描述不符）”、“物流慢”等问题，请按常规客诉流程处理（如换货、补偿优惠券等），不要直接退款。
 ﻿
 不索要额外信息： 在此流程中，默认系统已有用户的订单信息，不要向用户索要订单号、手机号等隐私信息，确保流程顺畅。
-Plain Text
+
 ```
 
 ### 对话记忆
@@ -95,7 +95,7 @@ this.chatClient = ChatClient.builder(chatModel)
                 new SimpleLoggerAdvisor(),
                 MessageChatMemoryAdvisor.builder(chatmemory).build()
         ).defaultSystem(systemText).build();
-Plain Text
+
 ```
 
 这里的chatmemory是直接Autowire进来的。

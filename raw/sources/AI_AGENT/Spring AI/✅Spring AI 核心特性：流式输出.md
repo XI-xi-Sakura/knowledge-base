@@ -35,7 +35,7 @@ public class StreamOutputController implements InitializingBean {
         return chatResponseFlux.map(resp -> resp.getResult().getOutput().getText());
     }
 }
-Plain Text
+
 ```
 
 这是一个controller中的方法，返回值是Flux\<String>类型的，返回给前端的就是个流式的内容输出。
@@ -49,7 +49,7 @@ public Flux<String> streamChat(@RequestParam(value = "message") String message, 
     response.setCharacterEncoding("UTF-8");
     return chatClient.prompt(message).stream().content();
 }
-Plain Text
+
 ```
 
 通过源码可以看到，不管是ChatModel还是ChatClient，最终都是依赖reactor.core.publisher.Flux#deferContextual来实现的。
@@ -88,7 +88,7 @@ Flux<String> seq1 = Flux.just("foo", "bar", "foobar");
 ﻿
 List<String> iterable = Arrays.asList("foo", "bar", "foobar");
 Flux<String> seq2 = Flux.fromIterable(iterable);
-Plain Text
+
 ```
 
 ```

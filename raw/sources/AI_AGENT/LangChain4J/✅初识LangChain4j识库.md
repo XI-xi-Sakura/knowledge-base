@@ -53,7 +53,7 @@ LangChain4j整体为开发者提供了两种层次的抽象接口：
     <artifactId>langchain4j-open-ai-spring-boot-starter</artifactId>
     <version>1.8.0-beta15</version>
 </dependency>
-Plain Text
+
 ```
 
 接着，增加一些变量的配置，在applicaiton.properties文件中：
@@ -64,7 +64,7 @@ langchain4j.open-ai.chat-model.model-name=qwen-max-latest
 langchain4j.open-ai.chat-model.base-url=https://dashscope.aliyuncs.com/compatible-mode/v1
 langchain4j.open-ai.chat-model.log-requests=true
 langchain4j.open-ai.chat-model.log-responses=true
-Plain Text
+
 ```
 
 log-requests=true和log-responses=true，是用于日志打印的，开启他，方便查看和模型交互的提示词和响应。
@@ -85,7 +85,7 @@ public class LangChainController {
     }
 }
 ﻿
-Plain Text
+
 ```
 
 这里我们注入一个OpenAiChatModel，然后直接调用他的chat方法，传入用户提示词即可对话。大模型的回复如下：

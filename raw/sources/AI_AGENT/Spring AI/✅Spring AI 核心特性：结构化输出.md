@@ -35,7 +35,7 @@ tags:
 public interface StructuredOutputConverter<T> extends Converter<String, T>, FormatProvider {
 ﻿
 }
-Plain Text
+
 ```
 
 他的原理很简单，在 LLM 调用之前，Converter向提示中添加格式指令，为模型提供明确的指导，以生成所需的输出结构。
@@ -70,7 +70,7 @@ public String getFormat() {
             """;
     return String.format(template, this.jsonSchema);
 }
-Plain Text
+
 ```
 
 原来就是一段提示词，我们通过debug看一下，这个getFormat方法被调用后最终提示词的内容：
@@ -89,7 +89,7 @@ Here is the JSON Schema instance your output must adhere to:
   "additionalProperties" : false
 }\`\`\`
 ﻿
-Plain Text
+
 ```
 
 把这段提示词加到我们的对话的后面，就能得到我们想要的JSON格式了。
@@ -109,7 +109,7 @@ PromptTemplate promptTemplate = new PromptTemplate("""
         """);
 ﻿
 return chatClient.prompt(promptTemplate.create(Map.of("format", beanOutputConverter.getFormat()).stream().content();
-Plain Text
+
 ```
 
 这里直接用beanOutputConverter.getFormat()返回的内容，来替换{format}即可。
@@ -150,7 +150,7 @@ public class StructuredOutputController implements InitializingBean {
         return chatClient.prompt(promptTemplate.create(Map.of("format", beanOutputConverter.getFormat()))).system("你是一个专业的图书推荐人员").stream().content();
     }
 }
-Plain Text
+
 ```
 
 先定义一个BeanOutputConverter，并指定他的参数为Book.class类型，Book定义如下：
@@ -168,7 +168,7 @@ import java.math.BigDecimal;
 public record Book(String title, String author, String description, BigDecimal price) {
 ﻿
 }
-Plain Text
+
 ```
 
 这是一个record，是在Java 14中引入的，方便我们可以快速定义一个包含了基本的getter、setter等方法的bean。
@@ -177,7 +177,7 @@ Plain Text
 
 ```
 { "author": "Bruce Eckel", "description": "A comprehensive guide to Java programming, covering fundamentals and advanced topics with clarity.", "price": 49.99, "title": "Thinking in Java" }
-Plain Text
+
 ```
 
 这样，我们就拿到了一个我们想要的格式。如果想要更加准确，最好是在Book的定义中给每个字段增加说明，如：
@@ -200,7 +200,7 @@ public record Book(@JsonPropertyDescription("书籍名称") String title,
                    @JsonPropertyDescription("价格") BigDecimal price) {
 ﻿
 }
-Plain Text
+
 ```
 
 如果，有的时候我们拿到模型的结构化输出以后，并不是展示在页面上，而是要在代码中使用这个结果，那么还是需要把结果转成具体的bean，上面结果也有了，bean convertor也有了，所以转成bean就很简单了：
@@ -224,7 +224,7 @@ public String chat1(HttpServletResponse response) {
 ﻿
     return result;
 }
-Plain Text
+
 ```
 
 这里需要注意一下，BeanOutputConverter只能针对String做转换，Flux\<String>是不支持的。这个也能理解，肯定要拿到完整结果才能转换成bean。
@@ -239,7 +239,7 @@ public String chat2(HttpServletResponse response) {
     Book book = chatClient.prompt("请帮我推荐几本java相关的书").system("你是一个专业的图书推荐人员").call().entity(Book.class);
     return book.toString();
 }
-Plain Text
+
 ```
 
 以上代码，就是把模型的输出结果直接转成Book。
@@ -255,7 +255,7 @@ public <T> T entity(Class<T> type) {
     BeanOutputConverter<T> outputConverter = new BeanOutputConverter(type);
     return (T)this.doSingleWithBeanOutputConverter(outputConverter);
 }
-Plain Text
+
 ```
 
 其中BeanOutputConverter的构造函数可以简单看一眼，他是依赖了ParameterizedTypeReference创建的，这玩意不展开了，我们也可以直接用ParameterizedTypeReference.forType(clazz)来把一个任意Class转成BeanOutputConverter需要的东西。
@@ -264,7 +264,7 @@ Plain Text
 public BeanOutputConverter(Class<T> clazz) {
     this(ParameterizedTypeReference.forType(clazz));
 }
-Plain Text
+
 ```
 
 接着就是非常重要的doSingleWithBeanOutputConverter方法了：
@@ -288,7 +288,7 @@ private ChatClientResponse doGetObservableChatClientResponse(ChatClientRequest c
     ChatClientResponse chatClientResponse = (ChatClientResponse)observation.observe(() -> this.advisorChain.nextCall(chatClientRequest));
     return chatClientResponse != null ? chatClientResponse : ChatClientResponse.builder().build();
 }
-Plain Text
+
 ```
 
 看着挺复杂，但是也能看懂，基本上就是在 LLM 调用之前，Converter向提示中添加格式指令，为模型提供明确的指导，以生成所需的输出结构。（doGetObservableChatClientResponse方法中）
@@ -335,7 +335,7 @@ public T convert(@NonNull String text) {
         throw new RuntimeException(e);
     }
 }
-Plain Text
+
 ```
 
 ### 转成List和Map
@@ -349,7 +349,7 @@ List<String> result = chatClient.prompt("请帮我推荐几本java相关的书")
 ﻿
 ﻿
 Map<String,Object> result = chatClient.prompt("请帮我推荐几本java相关的书").system("你是一个专业的图书推荐人员").call().entity(new MapOutputConverter());
-Plain Text
+
 ```
 
 但是，这两种用法，都不支持转成List\<Bean>和Map<String,Bean>，只能转成List\<String>和Map<String,Object>，也就是说最终转成的内容并不是我们想要的，比如我们要一个完成的book，他可能只输出了一个书名的List。
@@ -359,7 +359,7 @@ Plain Text
 ```
 List<Book> result = chatClient.prompt("请帮我推荐几本java相关的书").system("你是一个专业的图书推荐人员").call().entity(new ParameterizedTypeReference<List<Book>>() {
   });
-Plain Text
+
 ```
 
 而map的话，没找到好的办法可以拿到我们想要的格式，建议大家如果要转成map，可以考虑拿到list之后自己转成map吧。
@@ -369,5 +369,5 @@ Plain Text
 ```
 Map<String, Object> book = chatClient.prompt("请给我推荐几本心理学有关的书，书的内容包括书名、作者、价格、上市时间等信息，以书名作为key，书的信息作为value")
         .call().entity(new MapOutputConverter());
-Plain Text
+
 ```

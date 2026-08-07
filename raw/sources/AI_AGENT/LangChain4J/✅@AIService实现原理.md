@@ -24,7 +24,7 @@ tags:
 GenericBeanDefinition aiServiceBeanDefinition = new GenericBeanDefinition();
 aiServiceBeanDefinition.setBeanClass(AiServiceFactory.class);
 aiServiceBeanDefinition.getConstructorArgumentValues().addGenericArgumentValue(aiServiceClass);
-Plain Text
+
 ```
 
 再通过一系列 `addBeanReference` 方法，为每个 AI 服务配置依赖的组件（如 `ChatModel`, `ChatMemory` ）：
@@ -37,7 +37,7 @@ Plain Text
 BeanDefinitionRegistry registry = (BeanDefinitionRegistry) beanFactory;
 registry.removeBeanDefinition(aiService);
 registry.registerBeanDefinition(lowercaseFirstLetter(aiService), aiServiceBeanDefinition);
-Plain Text
+
 ```
 
 这样可以确保 Spring 容器在初始化时，使用 `AiServiceFactory` 动态生成所有增加了@AIService注解接口的具体实现。

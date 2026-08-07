@@ -38,7 +38,7 @@ OpenAI 在 2025 年发布了官方 Java SDK openai-java，覆盖了 Chat Complet
     <groupId>org.springframework.ai</groupId>
     <artifactId>spring-ai-openai</artifactId>
 </dependency>
-Plain Text
+
 ```
 
 配置前缀从 spring.ai.azure-openai 变为 spring.ai.openai，其余配置项结构不变。框架层 Builder 模式和属性注入大体兼容，旧的 body 配置会自动映射到新的属性结构上。
@@ -71,7 +71,7 @@ ToolCallback currentWeather() {
         .inputType(WeatherRequest.class)
         .build();
 }
-Plain Text
+
 ```
 
 ### internalToolExecutionEnabled 的移除
@@ -104,7 +104,7 @@ String result = chatClient.prompt()
     .call()
     .content();
 ﻿
-Plain Text
+
 ```
 
 ### ChatClient 与 Options API 的变化
@@ -123,7 +123,7 @@ chatClient.prompt()
     .options(AnthropicChatOptions.builder().maxTokens(100))
     .user("Hello")
     .call();
-Plain Text
+
 ```
 
 这样做的原因是框架需要在调用链内部对 options 做合并和覆盖操作（比如合并默认值和 prompt 级配置），传入 Builder 比传入不可变实例更灵活。
@@ -138,7 +138,7 @@ spring.ai.openai.embedding.options.model: text-embedding-3-small
 # AFTER
 spring.ai.openai.chat.model: gpt-4o
 spring.ai.openai.embedding.model: text-embedding-3-small
-Plain Text
+
 ```
 
 还有就是，Spring AI 1.x 会强制设置 temperature=0.7 作为默认值。2.0 取消了这个行为，改为使用各 provider 的原生默认值（OpenAI 默认 1.0，Anthropic 默认 1.0）。如果你的业务对温度敏感，升级后需要显式设置。
@@ -159,7 +159,7 @@ chatClient.prompt()
     .advisors(a -> a.param(ChatMemory.CONVERSATION_ID, "session-abc-123"))
     .call()
     .content();
-Plain Text
+
 ```
 
 **PromptChatMemoryAdvisor 被移除**
@@ -180,7 +180,7 @@ String response = chatClient.prompt()
     .user("上次我们聊到哪里了？")
     .call()
     .content();
-Plain Text
+
 ```
 
 **DBC Chat Memory 的 schema 变更**

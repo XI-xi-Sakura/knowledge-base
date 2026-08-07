@@ -72,7 +72,7 @@ tags:
     "strict": true
 }
 ﻿
-Plain Text
+
 ```
 
 当在函数定义中设置 `strict: true` 时，将开启结构化输出功能，可以确保模型为Function Calling生成的参数与在函数定义中提供的JSON Schema完全匹配。（https://openai.com/index/introducing-structured-outputs-in-the-api/ ）
@@ -178,7 +178,7 @@ Plain Text
     {%- endif %}
 {%- endif %}
 ﻿
-Plain Text
+
 ```
 
 大致能看懂一些，在最开始就会判断是否有工具，如果有工具的话，会组装出一些和工具调用有关的prompt，
@@ -215,7 +215,7 @@ Plain Text
 ﻿
 }
 ﻿
-Plain Text
+
 ```
 
 最终大模型得到的提示词就是：
@@ -241,7 +241,7 @@ For each function call, return a json object with function name and arguments wi
 What is my horoscope? I am an Aquarius.<|im_end|>
 <|im_start|>assistant
 ﻿
-Plain Text
+
 ```
 
 这里面的<|im\_start|>、<|im\_end|> 叫做special tokens，可以理解为一线特殊标记，方便模型区分段落。

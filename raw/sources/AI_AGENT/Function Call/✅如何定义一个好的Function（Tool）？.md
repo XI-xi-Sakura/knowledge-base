@@ -53,7 +53,7 @@ tags:
     "required": ["location"]
   }
 }
-Plain Text
+
 ```
 
 对于good\_for这个字段，我们通过enum规定了可选值的范围，模型会成功地将“能带孩子”映射到 `good_for: "families"` 。

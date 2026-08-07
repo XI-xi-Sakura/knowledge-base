@@ -37,7 +37,7 @@ tags:
             <version>1.1.0.0</version>
  </dependency>
 ﻿
-Plain Text
+
 ```
 
 （ **注意，不同的版本可能差异比较大，比如api什么的名称可能换了，请和我的保持一致，Spring AI 统一用1.1.0，Spring AI Alibaba 统一用 1.1.0.0）**
@@ -53,7 +53,7 @@ spring:
   ai:
     dashscope:
       api-key: ${AI_DASHSCOPE_API_KEY}
-Plain Text
+
 ```
 
 这个配置中的dashscope是啥？百炼提供了一个DashScope（灵积）来帮我们更快的接入，dashscope，后面代码中会经常看到他，尤其是spring ai alibaba的包路径中很多都是带有dashscope的。

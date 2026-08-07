@@ -51,7 +51,7 @@ public interface ChatModel extends Model<Prompt, ChatResponse>, StreamingChatMod
     }
 ﻿
 }
-Plain Text
+
 ```
 
 以上就是ChatModel接口，他继承了两个接口，一个是Model、一个是StreamingChatModel。StreamingChatModel中提供了stream方法，看他的返回值你肯定不陌生，这不就是我们前面讲流式输出时候提到的Flux么，所以，这个接口中的方法主要调用大模型做流式输出的。
@@ -94,7 +94,7 @@ public class ChatModelController {
 }
 ﻿
 ﻿
-Plain Text
+
 ```
 
 callString方法返回值是个Stream，callStreamString返回值是个Flux\<String>，这个前面讲过了，一个是流式的，一个是普通的阻塞式的。
@@ -104,7 +104,7 @@ callString方法返回值是个Stream，callStreamString返回值是个Flux\<Str
 ```
 response.setContentType("text/event-stream");
 response.setCharacterEncoding("UTF-8");
-Plain Text
+
 ```
 
 相当于在响应头中告诉浏览器这是一个流式响应，并且指定字符编码为UFT-8。
@@ -122,7 +122,7 @@ public class Prompt implements ModelRequest<List<Message>> {
     @Nullable
     private ChatOptions chatOptions;
 }
-Plain Text
+
 ```
 
 Prompt有两个重要的参数，一个是List\<Message> messages，一个是ChatOptions chatOptions;
@@ -152,7 +152,7 @@ Message表示对话的内容，他有多个不同的实现类，分表表示：
 
 ```
 DashScopeChatOptions.builder().withModel("qwen-plus").build()
-Plain Text
+
 ```
 
 ### ChatResponse
@@ -163,7 +163,7 @@ Plain Text
 
 ```
 resp.getResult().getOutput().getText()
-Plain Text
+
 ```
 
 上面这个方法也改过，我记得之前还叫getContent()，后面都统一成getText()了。
@@ -240,7 +240,7 @@ public class ChatClientController implements InitializingBean {
 }
 ﻿
 ﻿
-Plain Text
+
 ```
 
 ChatClient的大部分内容其实都和ChatModel差不多，毕竟是基于ChatModel包装而来的嘛。

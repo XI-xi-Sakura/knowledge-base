@@ -25,7 +25,7 @@ public class FunctionCallConfiguration {
         return timeService::getTimeByZoneId;
     }
 }
-Plain Text
+
 ```
 
 也就是定义一个Bean，返回值是Function类型，构造函数中的参数是一个我们已经有的Spring中的服务，然后在这个方法中直接调用已有的方法即可。
@@ -50,7 +50,7 @@ Plain Text
 public interface Function<T, R> {
 ﻿
 }
-Plain Text
+
 ```
 
 T表示这个function的入参，R表示出参。如我们定义的入参Request和出参Response如下：
@@ -75,7 +75,7 @@ public class TimeService {
 ﻿
     }
 }
-Plain Text
+
 ```
 
 这里在入参中，我们就可以加一些说明，也是为了让模型更清晰了解这些参数是什么，他才知道怎么调用。
@@ -96,7 +96,7 @@ public class TimeTools {
         return zonedDateTime.format(formatter);
     }
 }
-Plain Text
+
 ```
 
 用@Tool把一个方法声明一个工具，用@ToolParam 来定义每个参数的描述。
@@ -113,7 +113,7 @@ public Flux<String> functionCall1(HttpServletResponse response, String city) {
             .user(city + "现在几点了？")
             .stream().content();
 }
-Plain Text
+
 ```
 
 ### 工具不自动执行
@@ -122,7 +122,7 @@ Plain Text
 
 ```
 internalToolExecutionEnabled
-Plain Text
+
 ```
 
 把他设置为false的话，Spring AI就不会自动调用工具了，就需要开发者自己控制工具的调用。（后续会展开，这里了解即可）。

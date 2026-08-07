@@ -28,7 +28,7 @@ public interface ChatMemoryStore {
     void deleteMessages(Object memoryId);
 }
 ﻿
-Plain Text
+
 ```
 
 有了它之后，就可以自己扩展，使用MySQL或者Redis等其他数据库来做保存了。如：
@@ -72,7 +72,7 @@ public class RedisChatMemoryStore implements ChatMemoryStore {
     }
 }
 ﻿
-Plain Text
+
 ```
 
 使用方法同样是构造一个MessageWindowChatMemory，把这个RedisChatMemoryStore设置进去就行了。和Spring AI差不多。（应该是Spring AI参考了LangChain4j，只不过自己做了些实现的扩展，更好用了）
@@ -83,7 +83,7 @@ langChainMemoryAiService = AiServices.builder(LangChainMemoryAiService.class)
                 .chatMemoryProvider(memoryId -> MessageWindowChatMemory.builder().id(memoryId).maxMessages(10).chatMemoryStore(redisChatMemoryStore).build())
                 .build();
 ﻿
-Plain Text
+
 ```
 
 总的来说，就是LangChain4j 通过三层抽象实现多轮对话记忆：
@@ -106,7 +106,7 @@ Plain Text
 │  职责：消息的存储和读取（持久化层）                         │
 │  核心方法：getMessages() / updateMessages()             │
 └───────────────────────────────────────────────────────┘
-Plain Text
+
 ```
 
 LangChain4j 的 AiServices 在每次 LLM 调用时，内部执行以下流程：
@@ -123,7 +123,7 @@ AiMessage response = llm.chat(history);  // 5. 调用 LLM
 history.add(response);        // 6. 加入 AI 回复
 chatMemoryStore.updateMessages(memoryId, history); // 7. 再次持久化（含 AI 回复）
 ﻿
-Plain Text
+
 ```
 
 这意味着 ChatMemoryStore 的实现必须保证：
@@ -140,7 +140,7 @@ Plain Text
         .chatMemoryStore(databaseChatMemoryStore)  // 持久化委托
         .build())
 ﻿
-Plain Text
+
 ```
 
 配合 AiService 接口上的 @MemoryId 注解：
@@ -151,7 +151,7 @@ public interface LangChainMemoryAiService {
 ﻿
     String chatMemory(@MemoryId String memoryId, @UserMessage String userMessage);
 }
-Plain Text
+
 ```
 
 LangChain4j 会自动将 conversationId 作为 memoryId 传递给 ChatMemoryStore，实现每个会话独立记忆。

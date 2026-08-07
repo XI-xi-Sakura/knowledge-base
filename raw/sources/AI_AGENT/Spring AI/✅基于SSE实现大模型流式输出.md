@@ -39,7 +39,7 @@ curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions 
     "stream": true,
 }'
 ﻿
-Plain Text
+
 ```
 
 服务器以流的形式响应该请求，并且该连接会保持打开状态。服务器可以随时发送数据到客户端，而客户端无需重新请求。服务器发送的数据是按照特定的格式发送的，通常是以 UTF-8 编码的文本数据，以 "事件流" 的形式分段。
@@ -59,7 +59,7 @@ data: {"choices":[{"delta":{"content":"wen），是"},"finish_reason":null,"inde
 ﻿
 data: {"choices":[{"delta":{"content":"阿里巴巴集团旗下的通义实验室"},"finish_reason":null,"index":0,"logprobs":null}],"object":"chat.completion.chunk","usage":null,"created":1768391649,"system_fingerprint":null,"model":"qwen-plus","id":"chatcmpl-4bbf022b-e68c-9848-8328-dc401165051d"}
 ﻿
-Plain Text
+
 ```
 
 ## 代码实现
@@ -98,7 +98,7 @@ public class SseEmitterController {
     }
 }
 ﻿
-Plain Text
+
 ```
 
 ### ResponseEntity + StreamingResponseBody
@@ -129,7 +129,7 @@ public ResponseEntity<StreamingResponseBody> chat() {
             .header(HttpHeaders.CONTENT_TYPE, MediaType.TEXT_EVENT_STREAM_VALUE)
             .body(body);
 }
-Plain Text
+
 ```
 
 ### Flux + WebFlux
@@ -142,7 +142,7 @@ public Flux<String> fluxStream() {
     return Flux.interval(Duration.ofSeconds(1))
             .map(seq -> "Stream element - " + seq);
 }
-Plain Text
+
 ```
 
 需要增加依赖：
@@ -152,7 +152,7 @@ Plain Text
      <groupId>org.springframework.boot</groupId>
      <artifactId>spring-boot-starter-webflux</artifactId>
 </dependency>
-Plain Text
+
 ```
 
 推荐大家都用这种，从代码量也能看出来，它比较简单的。后面要讲的Spring AI中，Flux用的也比较多。

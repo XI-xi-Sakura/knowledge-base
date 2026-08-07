@@ -57,7 +57,7 @@ uv init langchain_test
 cd langchain_test
 uv venv
 source .venv/bin/activate
-Plain Text
+
 ```
 
 编写main.py中的代码：
@@ -113,7 +113,7 @@ if __name__ == "__main__":
 ﻿
     uvicorn.run(app, host="localhost", port=8000)
 ﻿
-Plain Text
+
 ```
 
 添加依赖： `uv add langserve fastapi langchain_openai sse_starlette uvicorn`
@@ -132,7 +132,7 @@ Prompt Template（提示模板）
 
 ```
 from langchain_core.prompts import ChatPromptTemplate
-Plain Text
+
 ```
 
 - 使用了 `ChatPromptTemplate.from_messages()` 构建结构化的聊天提示。
@@ -143,7 +143,7 @@ LLM 集成（通过 OpenAI 兼容接口）
 
 ```
 from langchain_openai import ChatOpenAI
-Plain Text
+
 ```
 
 - 我们通过 **OpenAI 兼容模式** 调用的是阿里云 DashScope 的 DeepSeek 模型
@@ -153,7 +153,7 @@ Output Parser（输出解析器）
 
 ```
 from langchain_core.output_parsers import StrOutputParser
-Plain Text
+
 ```
 
 - `StrOutputParser()` 将 LLM 的原始响应（通常是 `AIMessage` 对象）转换为纯字符串。
@@ -163,7 +163,7 @@ Chain（链式调用）
 
 ```
 chain = prompt_template | model | parser
-Plain Text
+
 ```
 
 - 使用 **LCEL（LangChain Expression Language）** 语法（ `|` 操作符）将组件串联成一个可执行的流水线。
@@ -173,7 +173,7 @@ LangServe 集成（部署为 API）
 
 ```
 from langserve import add_routes
-Plain Text
+
 ```
 
 - `add_routes(app, chain, path="/chain")` 自动为你的 chain 生成 RESTful API（包括 `/chain/invoke`, `/chain/stream` 等端点）。

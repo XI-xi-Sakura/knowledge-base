@@ -34,7 +34,7 @@ curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions 
     ]
 }'
 ﻿
-Plain Text
+
 ```
 
 ### HttpClient 调用大模型

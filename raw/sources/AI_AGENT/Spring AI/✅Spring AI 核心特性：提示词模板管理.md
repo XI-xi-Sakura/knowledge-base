@@ -26,7 +26,7 @@ public Flux<String> chat6(@RequestParam(value = "message") String message, HttpS
 ﻿
     return chatClient.prompt(promptTemplate.create(Map.of("topic", message))).system("你是一个专业的的github项目收集人员").stream().content();
 }
-Plain Text
+
 ```
 
 在提示词中我们预留了一个{topic}，然后可以根据用户的实际输入来指定他的具体内容，这就是一个简单的提示词模板的使用，像上面的代码，就用到了PromptTemplate这个类。
@@ -45,7 +45,7 @@ public Flux<String> chat7(@RequestParam(value = "message") String message, HttpS
 ﻿
     return chatClient.prompt(promptTemplate.create(Map.of("topic", message))).system("你是一个专业的的github项目收集人员").stream().content();
 }
-Plain Text
+
 ```
 
 在实际开发的时候，我们一般会把提示词单独配置在一个配置文件中，比如xxx.st，然后通过spring注入的方式把文件中的内容注入到代码中，用于提示词构建。
@@ -62,7 +62,7 @@ PromptTemplate promptTemplate = PromptTemplate.builder()
 ﻿
 String prompt = promptTemplate.render(Map.of("composer", "John Williams"));
 ﻿
-Plain Text
+
 ```
 
 ### 配置文件
@@ -75,7 +75,7 @@ prompts/open-source-system-prompt.st文件内容：
 
 ```
 请给我推荐几个关于{topic}的开源项目,要求是和编程语言{language}相关的。
-Plain Text
+
 ```
 
 通过以下方式，就可以把提示词模板文件中的提示词的内容注入到你的bean中，这样就可以直接在代码中使用对应的提示词了。
@@ -97,5 +97,5 @@ public Flux<String> chat2(@RequestParam(value = "message") String message, HttpS
 ﻿
     return chatClient.prompt(promptTemplate.create(Map.of("topic", message))).system("你是一个专业的的github项目收集人员").stream().content();
 }
-Plain Text
+
 ```

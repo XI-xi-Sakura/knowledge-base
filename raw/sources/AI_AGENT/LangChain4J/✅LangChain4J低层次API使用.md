@@ -31,7 +31,7 @@ String chat(String userMessage)
 ChatResponse chat(ChatMessage... messages)
 ChatResponse chat(List<ChatMessage> messages)
 ChatResponse doChat(ChatRequest chatRequest)
-Plain Text
+
 ```
 
 这里面基本上就是入参有些差别，最简单的String类型大家肯定都知道，就是传入userPrompt就行了。而ChatMessage和ChatRequest可以分别介绍下。
@@ -68,7 +68,7 @@ ChatRequest chatRequest = ChatRequest.builder()
     .responseFormat(...)
     .parameters(...) 
     .build();
-Plain Text
+
 ```
 
 ## 流式输出
@@ -81,7 +81,7 @@ Plain Text
 langchain4j.open-ai.streaming-chat-model.api-key={YOUR_KEY}
 langchain4j.open-ai.streaming-chat-model.model-name=qwen-max-latest
 langchain4j.open-ai.streaming-chat-model.base-url=https://dashscope.aliyuncs.com/compatible-mode/v1
-Plain Text
+
 ```
 
 之前我们配置的是 `langchain4j.open-ai.chat-model.*` 而这对于流式输出是不生效的，需要单独配置 `langchain4j.open-ai.streaming-chat-model.*` 才行。
@@ -101,7 +101,7 @@ public interface StreamingChatResponseHandler {
 ﻿
     void onError(Throwable error);
 }
-Plain Text
+
 ```
 
 通过实现 `StreamingChatResponseHandler` ，我们可以为以下事件定义操作：
@@ -139,7 +139,7 @@ public Flux<String> streamHello(HttpServletResponse response) {
     });
     return flux;
 }
-Plain Text
+
 ```
 
 这里面借助了Flux，我们在每一次LLM得到返回的时候，都把他作为flux的一部分，返回给前端。
@@ -178,7 +178,7 @@ public String memory(HttpServletResponse response) {
 ﻿
     return answer2.text();
 }
-Plain Text
+
 ```
 
 如上，我们构造了一个List\<ChatMessage>，然后维护了整个对话过程，并且每次chat的时候都带给大模型。效果如下：
@@ -243,7 +243,7 @@ AiMessage { text = "从哲学的角度来看，“我是谁”是一个非常深
 你觉得这个回答怎么样？或者你有更具体的疑问吗？😊", thinking = null, toolExecutionRequests = [], attributes = {} }
 ======
 ﻿
-Plain Text
+
 ```
 
 可以看到，他已经具备记忆的功能了。
@@ -284,7 +284,7 @@ public String memory1(HttpServletResponse response) {
 ﻿
     return answer2.text();
 }
-Plain Text
+
 ```
 
 ## 结构化输出
@@ -323,7 +323,7 @@ public String structure() {
     return chatModel.chat(chatRequest).aiMessage().text();
 }
 ﻿
-Plain Text
+
 ```
 
 运行结果：
@@ -391,7 +391,7 @@ dev.langchain4j.exception.HttpException: 400 Bad Request: "{"error":{"code":"inv
     at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:658) ~[tomcat-embed-core-10.1.40.jar:10.1.40]
     at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63) ~[tomcat-embed-core-10.1.40.jar:10.1.40]
     at java.base/java.lang.Thread.run(Thread.java:1583) ~[na:na]
-Plain Text
+
 ```
 
 直接报错了！！！（尴尬。。。
@@ -413,7 +413,7 @@ ChatRequest chatRequest = ChatRequest.builder()
           Currently unmarried, he enjoys the freedom to focus on his personal goals and interests.output in json format
           """))
       .build();
-Plain Text
+
 ```
 
 输出结果：
@@ -443,7 +443,7 @@ public class TemperatureTools {
         return "23摄氏度";
     }
 }
-Plain Text
+
 ```
 
 这里面用到了两个注解，一个是@Tool一个是@P，这和Spring AI中我们定义工具的时候差不多，都需要通过这些注解来写清楚这个工具的作用，以及入参的说明，这样LLM才知道工具是干嘛的以及如何调用。
@@ -495,7 +495,7 @@ public String tool() {
     return finalChatResponse.aiMessage().text();
 }
 ﻿
-Plain Text
+
 ```
 
 但是，这个代码是有问题的，以上代码执行结果：
@@ -520,7 +520,7 @@ ChatRequest finalRequest = ChatRequest.builder()
 //9. 再次调用模型，返回结果
 ChatResponse finalChatResponse = chatModel.chat(finalRequest);
 return finalChatResponse.aiMessage().text();
-Plain Text
+
 ```
 
 这次得到的结果：
@@ -572,7 +572,7 @@ public String tool() {
     return finalChatResponse.aiMessage().text();
 }
 ﻿
-Plain Text
+
 ```
 
 关于工具调用，虽然LangChain4J的这个流程蛮复杂的，但是其实，这能更好的帮助我们理解LLM的function call的原理，其实LLM只会告知我们该调哪个工具，并且入参是什么，至于调用，还是要靠我们自己调用，并且调用后如果需要模型再次做文本输出，还是需要再把这些信息都告知他，让他重新做一次对话的。（只不过之前我们用的Spring AI，封装程度比较高，帮我们做了这个事儿）

@@ -69,7 +69,7 @@ public String call1(String message) {
     return chatModel.call(prompt).getResult().getOutput().getText();
 }
 ﻿
-Plain Text
+
 ```
 
 最后一轮对话的结果：
@@ -141,7 +141,7 @@ public class ChatMemoryController implements InitializingBean {
     }
 }
 ﻿
-Plain Text
+
 ```
 
 每一次对话时，把用户提示词放到Messages里面，在LLM返回结果后，把他们的结果封装成一个AssistantMessage也塞到Messages。这样维护一个对话。
@@ -196,7 +196,7 @@ public class ChatMemoryController implements InitializingBean {
     }
 }
 ﻿
-Plain Text
+
 ```
 
 ![](https://cdn.nlark.com/yuque/0/2025/png/5378072/1760861312083-f1be99fe-5da9-46de-9af0-b71be3c4ad07.png) ![](https://cdn.nlark.com/yuque/0/2025/png/5378072/1760861349604-330e931e-176c-4d5b-9b72-ca9eabe85c65.png)
@@ -228,7 +228,7 @@ Plain Text
       <artifactId>spring-ai-autoconfigure-model-chat-memory</artifactId>
       <version>1.1.0</version>
 </dependency>
-Plain Text
+
 ```
 
 这个starter里面定义好了一个ChatMemory的bean给我们用：
@@ -242,7 +242,7 @@ Plain Text
     <groupId>org.springframework.ai</groupId>
     <artifactId>spring-ai-starter-model-chat-memory-repository-jdbc</artifactId>
 </dependency>
-Plain Text
+
 ```
 
 Spring AI中针对关系型数据库的支持，支持基于以下数据库实现对话记忆（这部分我们后续会讲）：
@@ -254,7 +254,7 @@ Spring AI中针对关系型数据库的支持，支持基于以下数据库实�
     <groupId>org.springframework.ai</groupId>
     <artifactId>spring-ai-starter-model-chat-memory-repository-cassandra</artifactId>
 </dependency>
-Plain Text
+
 ```
 
 ```
@@ -262,5 +262,5 @@ Plain Text
     <groupId>org.springframework.ai</groupId>
     <artifactId>spring-ai-starter-model-chat-memory-repository-neo4j</artifactId>
 </dependency>
-Plain Text
+
 ```

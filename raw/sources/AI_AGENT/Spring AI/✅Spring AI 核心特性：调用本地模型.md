@@ -25,7 +25,7 @@ tags:
             <version>1.1.0</version>
         </dependency>
 ﻿
-Plain Text
+
 ```
 
 其次，如果想要实现向之前我们讲的代码那样，可以把OllamaChatModel直接注入到Spring的其他的Bean中，需要有一个starter才行。
@@ -46,7 +46,7 @@ Plain Text
      <artifactId>spring-ai-autoconfigure-model-ollama</artifactId>
      <version>1.1.0</version>
  </dependency>
-Plain Text
+
 ```
 
 增加配置项：
@@ -59,7 +59,7 @@ spring:
       chat:
         model: deepseek-r1:7b
 ﻿
-Plain Text
+
 ```
 
 这样，就可以在我们的代码中，直接注入一个ollamaChatModel了：
@@ -68,7 +68,7 @@ Plain Text
 @Autowired
 @Qualifier("ollamaChatModel")
 private ChatModel ollamaChatModel;
-Plain Text
+
 ```
 
 然后当你想用ollama本地调用的时候，就可以用它来做对话调用：
@@ -89,7 +89,7 @@ public class OllamaChatController {
         return stream.map(resp -> resp.getResult().getOutput().getText());
     }
 }
-Plain Text
+
 ```
 
 应用启动后，访问下这个controller，就会发现，已经可以调到本地的deepseek模型了。
