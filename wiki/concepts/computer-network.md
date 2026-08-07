@@ -20,6 +20,7 @@
 - [XiaolinCoding 计算机网络面试题](../sources/xiaolincoding-computer-network.md)
 - [Personal Computer Learning Linux 网络学习资料](../sources/personal-learning-linux-network-system.md)
 - [操作系统](operating-system.md)
+- [epoll 触发模式](epoll-triggering.md)
 - [微服务](microservices.md)
 - [后端面试核心主题综合](../synthesis/backend-interview-foundations.md)
 

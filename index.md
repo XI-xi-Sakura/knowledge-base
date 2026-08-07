@@ -10,6 +10,13 @@
 
 ## Concepts
 
+- [Spring AI](wiki/concepts/spring-ai.md) - Spring 生态中的模型调用、提示词、记忆、流式输出与工具调用框架。
+- [Function Calling 与 Tool Calling](wiki/concepts/function-calling.md) - 模型选择工具、应用执行工具以及安全和幂等边界的主题页。
+- [LangChain4J](wiki/concepts/langchain4j.md) - Java 生态中的大模型低层/高层 API、服务代理与记忆能力。
+- [智能体记忆](wiki/concepts/agent-memory.md) - 短期上下文、长期事实和任务状态的建模与持久化原则。
+- [RabbitMQ](wiki/concepts/rabbitmq.md) - 消息路由、可靠投递、消费幂等、顺序和死信机制主题页。
+- [epoll 触发模式](wiki/concepts/epoll-triggering.md) - 水平触发、边缘触发与非阻塞事件循环的主题页。
+
 - [AI 智能体](wiki/concepts/ai-agents.md) - 聚焦工具使用、边界设定、长任务推进与代理式编码工作流的主题页。
 - [上下文工程](wiki/concepts/context-engineering.md) - 围绕上下文组织、检索、压缩与记忆机制的主题页。
 - [提示缓存](wiki/concepts/prompt-caching.md) - 总结长提示前缀复用、命中条件与成本优化策略的主题页。
@@ -30,6 +37,12 @@
 - [系统设计场景题](wiki/concepts/system-design-scenarios.md) - 将算法、缓存、消息队列与架构知识组合使用的场景题主题页。
 
 ## Sources
+
+- [Spring AI 原始资料集](wiki/sources/ai-agent-spring-ai.md) - 汇总 Spring AI 核心抽象、流式输出、结构化输出、记忆与版本演进资料。
+- [Function Calling 原始资料集](wiki/sources/ai-agent-function-calling.md) - 汇总 Function/Tool Calling 流程、工具设计与 Spring AI 实战资料。
+- [LangChain4J 原始资料集](wiki/sources/ai-agent-langchain4j.md) - 汇总 LangChain4J 高低层 API、持久化记忆和 `@AIService` 原理资料。
+- [RabbitMQ 面试资料](wiki/sources/rabbitmq-interview-questions.md) - 覆盖 RabbitMQ 基础、可靠性、顺序、死信、延迟和集群的面试资料。
+- [epoll 水平触发与边缘触发资料](wiki/sources/epoll-lt-et.md) - 说明 LT/ET、非阻塞 fd 和事件循环实现要点。
 
 - [工程技术：在智能体优先的世界中利用 Codex](wiki/sources/ai-codex-agent-first-engineering.md) - 讨论在“人类掌舵、智能体执行”模式下如何重构工程环境的来源页。
 - [Effective context engineering for AI agents](wiki/sources/ai-effective-context-engineering.md) - 系统说明上下文工程如何替代单纯提示工程成为智能体核心能力的来源页。

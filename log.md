@@ -1,5 +1,12 @@
 # Log
 
+## [2026-08-08] ingest | 导入 AI 应用开发、RabbitMQ 与 epoll 资料
+
+- 处理对象：`raw/sources/AI_AGENT/` 下 Spring AI、Function Call、LangChain4J 三组共 25 个 Markdown 文件，以及 `raw/sources/八股文/` 下 RabbitMQ 和 LT/ET 两个 Markdown 文件。
+- 结果：新增 5 个来源页和 6 个概念页，沉淀 Spring AI、LangChain4J、Function Calling、智能体记忆、RabbitMQ 与 epoll 触发模式。
+- 结果：更新 AI 智能体工程实体、总览与综合页，补充操作系统、计算机网络、面试总览、`index.md` 导航。
+- 备注：原始资料未修改；来源页完整列出本次纳入的原始 Markdown 文件，路径中的空格使用 `%20`。
+
 ## [2026-06-22] structure | 初始化 LLM Wiki 骨架
 - 建立 `AGENTS.md` 作为中文维护规范。
 - 建立 `index.md` 与 `log.md` 作为导航与日志入口。

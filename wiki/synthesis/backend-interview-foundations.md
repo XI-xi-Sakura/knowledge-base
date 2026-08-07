@@ -15,6 +15,8 @@
 
 ## 关联页面
 
+- [RabbitMQ](../concepts/rabbitmq.md)
+
 - [面试知识总览](../overviews/interview-knowledge-map.md)
 - [MySQL](../concepts/mysql.md)
 - [Redis](../concepts/redis.md)
