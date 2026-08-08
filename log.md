@@ -1,5 +1,12 @@
 # Log
 
+## [2026-08-08] maintenance | 审计原始资料与知识图谱连接
+
+- 处理对象：`raw/sources/` 下 208 个 Markdown 文件、`wiki/` 页面、`index.md` 与 `log.md`。
+- 结果：208 个原始 Markdown 均至少被一个维基来源页链接；未发现原始资料孤儿、维基孤儿页、断链或绝对路径链接。
+- 结果：在 `schema/maintenance-workflow.md` 补充按文件统计的原始资料追溯检查规则，避免仅按目录判断覆盖。
+- 备注：根目录存在一个未跟踪的空文件 `Ado Kukic.md`，不属于 `raw/` 且无可提炼内容，未纳入本次知识库维护。
+
 ## [2026-08-08] ingest | 导入 MCP 协议与 Spring AI 集成资料
 
 - 处理对象：`raw/sources/AI_AGENT/MCP/` 下 15 个 Markdown 文件，以及更新的两篇 LangChain4J 原始资料。
