@@ -10,6 +10,8 @@
 
 ## Concepts
 
+- [Model Context Protocol](wiki/concepts/model-context-protocol.md) - 将外部工具与上下文能力以标准协议接入 AI 应用的主题页。
+
 - [Spring AI](wiki/concepts/spring-ai.md) - Spring 生态中的模型调用、提示词、记忆、流式输出与工具调用框架。
 - [Function Calling 与 Tool Calling](wiki/concepts/function-calling.md) - 模型选择工具、应用执行工具以及安全和幂等边界的主题页。
 - [LangChain4J](wiki/concepts/langchain4j.md) - Java 生态中的大模型低层/高层 API、服务代理与记忆能力。
@@ -37,6 +39,8 @@
 - [系统设计场景题](wiki/concepts/system-design-scenarios.md) - 将算法、缓存、消息队列与架构知识组合使用的场景题主题页。
 
 ## Sources
+
+- [MCP 原始资料集](wiki/sources/ai-agent-mcp.md) - 汇总 MCP 协议、传输、重连、认证、工具过滤和 Spring AI 集成资料。
 
 - [Spring AI 原始资料集](wiki/sources/ai-agent-spring-ai.md) - 汇总 Spring AI 核心抽象、流式输出、结构化输出、记忆与版本演进资料。
 - [Function Calling 原始资料集](wiki/sources/ai-agent-function-calling.md) - 汇总 Function/Tool Calling 流程、工具设计与 Spring AI 实战资料。

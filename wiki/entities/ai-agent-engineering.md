@@ -8,6 +8,7 @@
 
 - 当前资料重心集中在智能体式编码、上下文管理、提示缓存与长任务执行。
 - 新增资料补充了 Spring AI、LangChain4J、Function Calling、对话记忆、流式输出和结构化输出等应用开发能力。
+- MCP 资料补充了智能体与外部工具服务之间的标准化连接、传输、安全与运维边界。
 - 来源横跨 OpenAI、Anthropic、Sourcegraph 与 GitHub Copilot 生态。
 - 这批资料更偏“工程方法”和“系统设计”，而不是通用 AI 概念科普。
 - 与现有的 [LLM Wiki 方法](../concepts/llm-wiki.md) 形成互补：前者偏知识库维护，当前资料偏智能体产品与编码工作流。
@@ -24,6 +25,8 @@
 - [Function Calling 与 Tool Calling](../concepts/function-calling.md)
 - [LangChain4J](../concepts/langchain4j.md)
 - [智能体记忆](../concepts/agent-memory.md)
+- [Model Context Protocol](../concepts/model-context-protocol.md)
+- [MCP 原始资料集](../sources/ai-agent-mcp.md)
 
 ## 来源
 

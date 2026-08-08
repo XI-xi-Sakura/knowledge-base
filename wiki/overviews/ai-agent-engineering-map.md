@@ -6,7 +6,7 @@
 
 ## 关键要点
 
-- 当前资料可分为七组：智能体工作流、上下文工程、提示缓存、编码助手检索/评估、Spring AI、Function Calling 与 LangChain4J。
+- 当前资料可分为八组：智能体工作流、上下文工程、提示缓存、编码助手检索/评估、Spring AI、Function Calling、LangChain4J 与 MCP。
 - Anthropic 资料偏方法论与长任务工作流。
 - OpenAI 资料偏 Codex 工程实践与 Prompt Caching 机制。
 - Sourcegraph 资料偏编码助手的上下文检索、长上下文与 Agentic Chat。
@@ -23,6 +23,8 @@
 - [Function Calling 与 Tool Calling](../concepts/function-calling.md)
 - [LangChain4J](../concepts/langchain4j.md)
 - [智能体记忆](../concepts/agent-memory.md)
+- [Model Context Protocol](../concepts/model-context-protocol.md)
+- [MCP 原始资料集](../sources/ai-agent-mcp.md)
 - [AI 智能体系统综合](../synthesis/ai-agent-systems.md)
 
 ## 来源

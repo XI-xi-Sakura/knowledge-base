@@ -1,5 +1,12 @@
 # Log
 
+## [2026-08-08] ingest | 导入 MCP 协议与 Spring AI 集成资料
+
+- 处理对象：`raw/sources/AI_AGENT/MCP/` 下 15 个 Markdown 文件，以及更新的两篇 LangChain4J 原始资料。
+- 结果：新增 MCP 来源页与概念页，沉淀协议分层、JSON-RPC、Stdio/SSE/Streamable HTTP、认证鉴权、重连、工具过滤与 Spring AI 集成要点。
+- 结果：更新 Function Calling、Spring AI、AI 智能体、AI 工程资料集、总览和综合页，并更新 `index.md` 与 LangChain4J 来源页更新时间。
+- 备注：原始资料未由本次维护修改；MCP 来源页完整列出 15 个原始 Markdown 文件。
+
 ## [2026-08-08] ingest | 导入 AI 应用开发、RabbitMQ 与 epoll 资料
 
 - 处理对象：`raw/sources/AI_AGENT/` 下 Spring AI、Function Call、LangChain4J 三组共 25 个 Markdown 文件，以及 `raw/sources/八股文/` 下 RabbitMQ 和 LT/ET 两个 Markdown 文件。

@@ -15,6 +15,7 @@
 - Function Calling 将模型决策与真实副作用分开，应用必须承担工具权限、参数校验、幂等和审计责任。
 - 记忆应拆分为短期上下文、长期事实和任务状态，并分别处理窗口、持久化、检索与恢复。
 - Spring AI 与 LangChain4J 的高低层 API 都体现了同一取舍：高层抽象提升交付速度，低层抽象保留控制能力。
+- MCP 将跨服务工具接入规范化，但也将传输可靠性、服务端认证、工具最小暴露和结果审计提升为系统设计问题。
 
 ## 关联页面
 
@@ -28,6 +29,7 @@
 - [Function Calling 与 Tool Calling](../concepts/function-calling.md)
 - [LangChain4J](../concepts/langchain4j.md)
 - [智能体记忆](../concepts/agent-memory.md)
+- [Model Context Protocol](../concepts/model-context-protocol.md)
 
 ## 来源
 
@@ -40,6 +42,7 @@
 - [Spring AI 原始资料集](../sources/ai-agent-spring-ai.md)
 - [Function Calling 原始资料集](../sources/ai-agent-function-calling.md)
 - [LangChain4J 原始资料集](../sources/ai-agent-langchain4j.md)
+- [MCP 原始资料集](../sources/ai-agent-mcp.md)
 
 ## 更新时间
 
