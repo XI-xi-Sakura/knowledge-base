@@ -15,6 +15,9 @@
 
 ## 关联页面
 
+- [检索增强生成](../concepts/retrieval-augmented-generation.md)
+- [RAG 原始资料集](../sources/ai-agent-rag.md)
+
 - [AI 智能体](../concepts/ai-agents.md)
 - [上下文工程](../concepts/context-engineering.md)
 - [提示缓存](../concepts/prompt-caching.md)
@@ -36,6 +39,7 @@
 ## 更新时间
 
 - 2026-08-08
+- 2026-12-12：纳入 RAG 资料。
 
 ## 备注
 

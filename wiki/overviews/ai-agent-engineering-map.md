@@ -7,12 +7,19 @@
 ## 关键要点
 
 - 当前资料可分为八组：智能体工作流、上下文工程、提示缓存、编码助手检索/评估、Spring AI、Function Calling、LangChain4J 与 MCP。
+- 2026-12-12 补充 RAG 索引与检索生成，以及演示文稿制作工作流资料，扩展原有八组导航。
 - Anthropic 资料偏方法论与长任务工作流。
 - OpenAI 资料偏 Codex 工程实践与 Prompt Caching 机制。
 - Sourcegraph 资料偏编码助手的上下文检索、长上下文与 Agentic Chat。
 - GitHub Copilot 资料偏 `agents.md` 文件设计与仓库内角色分工。
 
 ## 关联页面
+
+- [检索增强生成](../concepts/retrieval-augmented-generation.md)
+- [RAG 文档预处理](../concepts/rag-document-preprocessing.md)
+- [RAG 原始资料集](../sources/ai-agent-rag.md)
+- [AI 演示文稿工作流比较](../comparisons/ai-presentation-workflows.md)
+- [AI 演示文稿工作流资料](../sources/ai-presentation-workflows.md)
 
 - [AI 智能体工程资料集](../entities/ai-agent-engineering.md)
 - [AI 智能体](../concepts/ai-agents.md)
@@ -34,6 +41,7 @@
 ## 更新时间
 
 - 2026-08-08
+- 2026-12-12：扩展检索增强生成与演示文稿工作流导航。
 
 ## 备注
 

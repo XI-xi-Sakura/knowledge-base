@@ -15,6 +15,9 @@ Spring AI 是面向 Spring 生态的大模型应用开发框架，提供模型�
 
 ## 关联页面
 
+- [检索增强生成](retrieval-augmented-generation.md)
+- [RAG 文档预处理](rag-document-preprocessing.md)
+
 - [Function Calling 与 Tool Calling](function-calling.md)
 - [智能体记忆](agent-memory.md)
 - [LangChain4J](langchain4j.md)
@@ -31,3 +34,4 @@ Spring AI 是面向 Spring 生态的大模型应用开发框架，提供模型�
 ## 更新时间
 
 - 2026-08-08
+- 2026-12-12：补充以 Spring AI 1.1.0 为示例的 RAG 资料导航。

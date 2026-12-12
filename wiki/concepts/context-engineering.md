@@ -13,6 +13,9 @@
 
 ## 关联页面
 
+- [检索增强生成](retrieval-augmented-generation.md)
+- [RAG 文档预处理](rag-document-preprocessing.md)
+
 - [AI 智能体](../concepts/ai-agents.md)
 - [AI 编码助手](../concepts/ai-coding-assistants.md)
 - [提示缓存](../concepts/prompt-caching.md)
@@ -30,6 +33,7 @@
 ## 更新时间
 
 - 2026-07-04
+- 2026-12-12：补充 RAG 与文档预处理导航。
 
 ## 备注
 

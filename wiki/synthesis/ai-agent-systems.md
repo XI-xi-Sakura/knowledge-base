@@ -6,6 +6,8 @@
 
 ## 关键要点
 
+- 本轮 RAG 资料补充了外部证据链路：索引保留来源、检索筛选片段、生成核对引用；读取和清洗丢失结构或元数据，会削弱后续追溯能力。
+
 - `上下文工程` 是主线：智能体是否稳定，很大程度取决于它看到什么、何时看到、看到多少。
 - `提示缓存` 解决的是性能与成本问题，不直接解决知识选择问题。
 - `编码助手` 的价值依赖代码库级上下文，因此检索与排序是关键能力，不是附属功能。
@@ -18,6 +20,9 @@
 - MCP 将跨服务工具接入规范化，但也将传输可靠性、服务端认证、工具最小暴露和结果审计提升为系统设计问题。
 
 ## 关联页面
+
+- [检索增强生成](../concepts/retrieval-augmented-generation.md)
+- [RAG 文档预处理](../concepts/rag-document-preprocessing.md)
 
 - [AI 智能体工程总览](../overviews/ai-agent-engineering-map.md)
 - [AI 智能体](../concepts/ai-agents.md)
@@ -33,6 +38,8 @@
 
 ## 来源
 
+- [RAG 原始资料集](../sources/ai-agent-rag.md)
+
 - [Effective context engineering for AI agents](../sources/ai-effective-context-engineering.md)
 - [Effective harnesses for long-running agents](../sources/ai-effective-harnesses-for-long-running-agents.md)
 - [工程技术：在智能体优先的世界中利用 Codex](../sources/ai-codex-agent-first-engineering.md)
@@ -47,6 +54,7 @@
 ## 更新时间
 
 - 2026-07-04
+- 2026-12-12：综合 RAG 证据链路与预处理约束。
 
 ## 备注
 

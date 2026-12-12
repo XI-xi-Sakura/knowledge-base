@@ -10,6 +10,9 @@
 
 ## Concepts
 
+- [检索增强生成](wiki/concepts/retrieval-augmented-generation.md) - 整理离线索引、在线检索生成与 RAG 范式边界。
+- [RAG 文档预处理](wiki/concepts/rag-document-preprocessing.md) - 统一文档读取、结构保留、清洗与元数据追溯。
+
 - [Model Context Protocol](wiki/concepts/model-context-protocol.md) - 将外部工具与上下文能力以标准协议接入 AI 应用的主题页。
 
 - [Spring AI](wiki/concepts/spring-ai.md) - Spring 生态中的模型调用、提示词、记忆、流式输出与工具调用框架。
@@ -39,6 +42,9 @@
 - [系统设计场景题](wiki/concepts/system-design-scenarios.md) - 将算法、缓存、消息队列与架构知识组合使用的场景题主题页。
 
 ## Sources
+
+- [RAG 原始资料集](wiki/sources/ai-agent-rag.md) - 完整汇总 5 篇 RAG 与文档预处理教程，并标注原文问题。
+- [AI 演示文稿工作流资料](wiki/sources/ai-presentation-workflows.md) - 保存 10 个工具的未核验资料快照与适用边界。
 
 - [MCP 原始资料集](wiki/sources/ai-agent-mcp.md) - 汇总 MCP 协议、传输、重连、认证、工具过滤和 Spring AI 集成资料。
 
@@ -86,6 +92,8 @@
 - [Personal Computer Learning Redis 学习资料](wiki/sources/personal-learning-redis.md) - 覆盖 Redis 数据类型、持久化、部署与应用场景的学习资料。
 
 ## Comparisons
+
+- [AI 演示文稿工作流比较](wiki/comparisons/ai-presentation-workflows.md) - 按交付格式、可编辑性与运行方式比较工作流。
 
 - [MySQL 为什么使用 B+ 树而不是 B 树](wiki/comparisons/mysql-b-plus-tree-vs-b-tree.md) - 从磁盘 I/O、树高和范围查询角度解释 InnoDB 选择 B+ 树的工程原因。
 
